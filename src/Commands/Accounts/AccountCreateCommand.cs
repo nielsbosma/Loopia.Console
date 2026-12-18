@@ -43,7 +43,7 @@ public sealed class AccountCreateCommand : Command<AccountCreateCommand.Settings
             ? ValidationResult.Error("The account name cannot be empty.")
             : ValidationResult.Success();
 
-    public override int Execute(CommandContext context, Settings settings)
+    public override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var file = AccountStore.Load();
         var existing = file.Find(settings.Name);

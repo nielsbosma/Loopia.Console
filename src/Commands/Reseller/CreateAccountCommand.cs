@@ -99,7 +99,7 @@ public sealed class CreateAccountCommand : AsyncCommand<CreateAccountCommand.Set
             ? ValidationResult.Success()
             : ValidationResult.Error("Loopia requires the end user to have accepted the agreements; pass --accept-terms.");
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var contact = new Dictionary<string, object?>

@@ -13,7 +13,7 @@ public sealed class CreditsCommand : AsyncCommand<CreditsCommand.Settings>
         public bool WithVat { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.CallAsync("getCreditsAmount", settings.WithVat);

@@ -18,7 +18,7 @@ public sealed class RemoveSubdomainCommand : AsyncCommand<RemoveSubdomainCommand
         public required string Subdomain { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.CallAsync("removeSubdomain", settings.Domain, settings.Subdomain);

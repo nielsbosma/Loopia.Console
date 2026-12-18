@@ -26,7 +26,7 @@ public sealed class TransferCreditsCommand : AsyncCommand<TransferCreditsCommand
         public string Currency { get; init; } = "SEK";
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.CallGlobalAsync("transferCreditsByCurrency",

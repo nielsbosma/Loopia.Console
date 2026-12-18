@@ -5,7 +5,7 @@ namespace Loopia.Console.Commands.Records;
 
 public sealed class ListRecordsCommand : AsyncCommand<RecordSettings>
 {
-    public override async Task<int> ExecuteAsync(CommandContext context, RecordSettings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, RecordSettings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.CallAsync("getZoneRecords", settings.Domain, settings.Subdomain);

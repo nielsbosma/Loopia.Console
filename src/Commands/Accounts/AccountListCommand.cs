@@ -14,7 +14,7 @@ public sealed class AccountListCommand : Command<AccountListCommand.Settings>
         public bool ShowPaths { get; init; }
     }
 
-    public override int Execute(CommandContext context, Settings settings)
+    public override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var file = AccountStore.Load();
 

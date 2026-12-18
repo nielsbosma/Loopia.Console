@@ -18,7 +18,7 @@ public sealed class TransferDomainCommand : AsyncCommand<TransferDomainCommand.S
         public required string AuthCode { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.CallAsync("transferDomain", settings.Domain, settings.AuthCode);

@@ -5,7 +5,7 @@ namespace Loopia.Console.Commands.Reseller;
 
 public sealed class ListCustomersCommand : AsyncCommand<ApiSettings>
 {
-    public override async Task<int> ExecuteAsync(CommandContext context, ApiSettings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, ApiSettings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.CallGlobalAsync("getCustomers");
