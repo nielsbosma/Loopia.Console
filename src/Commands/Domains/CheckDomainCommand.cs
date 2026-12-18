@@ -14,7 +14,7 @@ public sealed class CheckDomainCommand : AsyncCommand<CheckDomainCommand.Setting
         public required string Domain { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var status = LoopiaStatus.Read(await client.CallGlobalAsync("domainIsFree", settings.Domain));

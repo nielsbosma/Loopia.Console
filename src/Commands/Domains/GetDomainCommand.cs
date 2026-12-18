@@ -13,7 +13,7 @@ public sealed class GetDomainCommand : AsyncCommand<GetDomainCommand.Settings>
         public required string Domain { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.CallAsync("getDomain", settings.Domain);

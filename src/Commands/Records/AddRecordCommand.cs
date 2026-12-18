@@ -26,7 +26,7 @@ public sealed class AddRecordCommand : AsyncCommand<AddRecordCommand.Settings>
         public int Priority { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var record = ZoneRecord.Build(settings.Type, settings.Rdata, settings.Ttl, settings.Priority, recordId: 0);

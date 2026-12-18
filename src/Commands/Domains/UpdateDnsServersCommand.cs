@@ -23,7 +23,7 @@ public sealed class UpdateDnsServersCommand : AsyncCommand<UpdateDnsServersComma
             ? ValidationResult.Error("At least two --nameserver values are required.")
             : ValidationResult.Success();
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.CallAsync("updateDNSServers", settings.Domain, settings.Nameservers);

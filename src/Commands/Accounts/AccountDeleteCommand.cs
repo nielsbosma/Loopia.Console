@@ -18,7 +18,7 @@ public sealed class AccountDeleteCommand : Command<AccountDeleteCommand.Settings
         public bool Yes { get; init; }
     }
 
-    public override int Execute(CommandContext context, Settings settings)
+    public override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var file = AccountStore.Load();
         var account = file.Find(settings.Name);
